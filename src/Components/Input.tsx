@@ -1,17 +1,16 @@
+import type { ComponentPropsWithoutRef } from "react";
 import "./Input.css"
 type InputProps = {
     label: string;
     id: string;
-    placeholder: string;
-    type: string | number
-}
+} & ComponentPropsWithoutRef<"input">
 
 
-const Input = ({label, id, placeholder, type}: InputProps) => {
+const Input = ({label, id, ...props}: InputProps) => {
     return (
         <p>
         <label htmlFor={id}>{label}</label>
-        <input id={id} placeholder={placeholder} type={type} />
+        <input id={id} {...props} />
         </p>
     )
 }
